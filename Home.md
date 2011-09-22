@@ -15,6 +15,12 @@ https://github.com/peterdietz/SAFBuilder/wiki/Installation-on-Windows
 Read the wiki entry at Duraspace.
 https://wiki.duraspace.org/display/DSPACE/Simple+Archive+Format+Packager
 
+## Basic Usage
+Once you have checked out and installed this program, the standard command-line invocation of the program is:
+
+````
+java -cp classes:javacsv-2.0.jar:commons-io-1.4.jar:xmlwriter-2.2.jar edu.osu.kb.batch.BatchProcess /home/user/SAFBuilder/src/edu/osu/kb/sample_data AAA_batch-metadata.csv
+````
 
 ## Advanced Usage
 ### Specifying Bundles
