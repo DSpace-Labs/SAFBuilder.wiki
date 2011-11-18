@@ -12,7 +12,7 @@ Java is preinstalled in most linux distributions, so you shouldn't need to re-in
 ### Compile the source code
     ./recompile.sh
 ### Test that it works
-    java -cp classes edu.osu.kb.batch.BatchProcess
+    ./safbuilder.sh
 It should return the usage syntax:
 
 > USAGE: BatchProcess /path/to/directory metadatafilename.csv  
@@ -20,8 +20,6 @@ It should return the usage syntax:
 > Hint -- metadatafilename: needs to be in the directory, as do the content files  
 
 ### Run the SAFBuilder on the sample data
-    java -cp classes:javacsv-2.0.jar:commons-io-1.4.jar:xmlwriter-2.2.jar \
-        edu.osu.kb.batch.BatchProcess \
-        /home/peter/NetBeansProjects/SAFBuilder/src/edu/osu/kb/sample_data \
-        AAA_batch-metadata.csv
-You have to adjust the previous command to account for your username, and where you downloaded the code to. You would normally write the command on one line, but for neat formatting in wiki, I made it multi-line.
+    ./safbuilder.sh /path/to/SAFBuilder/src/edu/osu/kb/sample_data AAA_batch-metadata.csv
+
+This should then run the SAFBuilder over the included SampleData that came with this package. You can then inspect the SimpleArchiveFormat directory that was created, and that would then be suitable input for batch import to DSpace.
