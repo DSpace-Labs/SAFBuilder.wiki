@@ -10,7 +10,7 @@ Java is preinstalled in most linux distributions, so you shouldn't need to re-in
     git clone git://github.com/peterdietz/SAFBuilder.git
     cd SAFBuilder
 ### Compile the source code
-    javac -classpath javacsv-2.0.jar:commons-io-1.4.jar:xmlwriter-2.2.jar src/edu/osu/kb/batch/*.java -d classes
+    ./recompile.sh
 ### Test that it works
     java -cp classes edu.osu.kb.batch.BatchProcess
 ### Run the SAFBuilder on the sample data
