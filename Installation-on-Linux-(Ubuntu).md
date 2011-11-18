@@ -13,6 +13,12 @@ Java is preinstalled in most linux distributions, so you shouldn't need to re-in
     ./recompile.sh
 ### Test that it works
     java -cp classes edu.osu.kb.batch.BatchProcess
+It should return the usage syntax:
+
+> USAGE: BatchProcess /path/to/directory metadatafilename.csv  
+> Hint -- directory: Use absolute path and no trailing slashes  
+> Hint -- metadatafilename: needs to be in the directory, as do the content files  
+
 ### Run the SAFBuilder on the sample data
     java -cp classes:javacsv-2.0.jar:commons-io-1.4.jar:xmlwriter-2.2.jar \
         edu.osu.kb.batch.BatchProcess \
