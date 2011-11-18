@@ -23,3 +23,13 @@ It should return the usage syntax:
     ./safbuilder.sh /path/to/SAFBuilder/src/edu/osu/kb/sample_data AAA_batch-metadata.csv
 
 This should then run the SAFBuilder over the included SampleData that came with this package. You can then inspect the SimpleArchiveFormat directory that was created, and that would then be suitable input for batch import to DSpace.
+
+Here is the syntax of importing SAF Packages into DSpace using ItemImport.
+[Basic-DSpace-Import-Process](https://github.com/peterdietz/SAFBuilder/wiki/Basic-DSpace-Import-Process)
+
+
+    sudo /dspace/bin/dspace import -a 
+        -e dietz.72@osu.edu 
+        -c 1811/49710 
+        -s /home/peterdietz/Desktop/MelanieSeedsBatch/SimpleArchiveFormat/ 
+        -m /home/peterdietz/Desktop/MelanieSeedsBatch/seedsbatch1.map
