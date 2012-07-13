@@ -1,9 +1,12 @@
 # Installation on Linux
 ## Prerequisites
-Java is preinstalled in most linux distributions, so you shouldn't need to re-install Java. Also, you don't need Oracle Java, OpenJDK is fine.
+Java runtime might be preinstalled on most *nix (Linux, Unix, OSX) distributions, but for this application, you need to ensure that the JDK (Java Development Kit) is installed. Also, you don't need Oracle Java, OpenJDK is fine. Below are the Ubuntu instructions (apt-get), but if you use an OS with a different package manager, you'll have to figure these steps out.
 
 ### Install Git
     sudo apt-get install git
+
+### Install JDK
+    sudo apt-get install default-jdk
 
 ## Instructions
 ### Obtain the source code
