@@ -1,28 +1,50 @@
+Simple Archive Format Builder, SAFBuilder, is a tool to package your content into a form suitable for batch import into DSpace.
+
+INPUT: Directory containing CSV with metadata, and files.
+OUTPUT: Simple Archive Format package
+
 To get started, read the README.
 https://github.com/peterdietz/SAFBuilder/blob/master/README
 
-Read the installation notes for your operating system for assistance.
+Getting Started / Installing on: [Linux](https://github.com/peterdietz/SAFBuilder/wiki/Installation-on-Linux) or [Windows](https://github.com/peterdietz/SAFBuilder/wiki/Installation-on-Windows)
+
+[There is also a Usage Guide on Simple Archive Format Packager at Duraspace.](https://wiki.duraspace.org/display/DSPACE/Simple+Archive+Format+Packager)
+
+## Basic Usage / Instructions
+### Obtain the source code
+    git clone git://github.com/peterdietz/SAFBuilder.git
+    cd SAFBuilder
+### Compile the source code
+    ./recompile.sh
+### Test that it works
+    ./safbuilder.sh
+It should return the usage syntax:
+
+> USAGE: BatchProcess /path/to/directory metadatafilename.csv  
+> Hint -- directory: Use absolute path and no trailing slashes  
+> Hint -- metadatafilename: needs to be in the directory, as do the content files  
+
+### Run the SAFBuilder on the sample data
+    ./safbuilder.sh /path/to/SAFBuilder/src/edu/osu/kb/sample_data AAA_batch-metadata.csv
+
+This should then run the SAFBuilder over the included SampleData that came with this package. You can then inspect the SimpleArchiveFormat directory that was created, and that would then be suitable input for batch import to DSpace.
+
+Here is the syntax of importing SAF Packages into DSpace using ItemImport.
+[Basic-DSpace-Import-Process](https://github.com/peterdietz/SAFBuilder/wiki/Basic-DSpace-Import-Process)
 
 
-Installation on Linux
-https://github.com/peterdietz/SAFBuilder/wiki/Installation-on-Linux-(Ubuntu)
+    sudo /dspace/bin/dspace import -a 
+        -e dietz.72@osu.edu 
+        -c 1811/49710 
+        -s /home/peterdietz/Desktop/MelanieSeedsBatch/SimpleArchiveFormat/ 
+        -m /home/peterdietz/Desktop/MelanieSeedsBatch/seedsbatch1.map
 
-
-Installing on Windows
-https://github.com/peterdietz/SAFBuilder/wiki/Installation-on-Windows
-
-
-Read the wiki entry at Duraspace.
-https://wiki.duraspace.org/display/DSPACE/Simple+Archive+Format+Packager
-
-## Basic Usage
-Once you have checked out and installed this program, the standard command-line invocation of the program is:
-
-````
-java -cp classes:javacsv-2.0.jar:commons-io-1.4.jar:xmlwriter-2.2.jar edu.osu.kb.batch.BatchProcess /home/user/SAFBuilder/src/edu/osu/kb/sample_data AAA_batch-metadata.csv
-````
 
 ## Advanced Usage
+### Multiple files per Item
+If you have multiple files/bitstreams for one item, you can separate each filename with a double pipe || to have multiple files.
+
+
 ### Specifying Bundles
 You specify files for content bundles by having a header of "filename". You can also specify files that they should be sent to a specified bundle with "filename__bundle:BUNDLENAME", where BUNDLENAME is whatever you want. This might be for when you have to upload files that are not destined for public consumption. An example use case is for uploading custom proxy licenses that are PDF's that don't go into the system license bundle. The SAFBuilder will automatically add the tab separator.
 
@@ -44,3 +66,7 @@ Primary is used to specify the primary bitstream.
 In SAFBuilder, you can use these by separating them with double underscore. An example would be:
 
     filename__bundle:MySpecialBundle__primary:true__description:Something really cool
+
+
+
+
