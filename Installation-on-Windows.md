@@ -35,12 +35,12 @@ The .bat file should allow you to run the tool. The first argument is the path t
 You need to include the external jars in your classpath: commons-io, xmlwriter, commons-vfs. 
 Then the compile command is:
 
-    "C:\Program Files\Java\jdk1.6.0_25\bin\javac" -cp ^
-        C:\SAFBuilder\javacsv-2.0.jar;C:\SAFBuilder\commons-io-1.4.jar;C:\SAFBuilder\xmlwriter-2.2.jar;C:\SAFBuilder\commons-vfs-1.0.jar;C:\SAFBuilder\commons-logging-1.1.1.jar ^
+    "C:\Program Files\Java\jdk1.6.0_25\bin\javac" -cp 
+        C:\SAFBuilder\javacsv-2.0.jar;C:\SAFBuilder\commons-io-1.4.jar;C:\SAFBuilder\xmlwriter-2.2.jar;C:\SAFBuilder\commons-vfs-1.0.jar;C:\SAFBuilder\commons-logging-1.1.1.jar 
         C:\SAFBuilder\src\edu\osu\kb\batch\*.java -d C:\SAFBuilder\classes
 
 ### Test it out on the sample data - (OLD Manual Way)
-    java -cp C:\SAFBuilder\classes;C:\SAFBuilder\javacsv-2.0.jar;C:\SAFBuilder\commons-io-1.4.jar;C:\SAFBuilder\xmlwriter-2.2.jar;C:\SAFBuilder\commons-vfs-1.0.jar;C:\SAFBuilder\commons-logging-1.1.1.jar ^
+    java -cp C:\SAFBuilder\classes;C:\SAFBuilder\javacsv-2.0.jar;C:\SAFBuilder\commons-io-1.4.jar;C:\SAFBuilder\xmlwriter-2.2.jar;C:\SAFBuilder\commons-vfs-1.0.jar;C:\SAFBuilder\commons-logging-1.1.1.jar 
         edu.osu.kb.batch.BatchProcess C:\SAFBuilder\src\edu\osu\kb\sample_data AAA_batch-metadata.csv
 
-You don't need the carets "^" in your command, but they are in this guide to make it slightly easier to read. The whole command to enter should be on one line for each step.
+The whole command to enter should be on one line for each step.
