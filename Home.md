@@ -40,10 +40,15 @@ Here is the syntax of importing SAF Packages into DSpace using ItemImport.
         -m /home/peterdietz/Desktop/MelanieSeedsBatch/seedsbatch1.map
 
 
-## Advanced Usage
-### Multiple files per Item
-If you have multiple files/bitstreams for one item, you can separate each filename with a double pipe || to have multiple files.
+### Run SAFBuilder on YOUR data
+Make a CSV with column headers of 'filename', 'dc.title', 'dc.creator', 'dc.date.issued', 'dc.desciption.abstract'.
 
+For each row, put in your content. 
+- filename will contain a path to the filename, i.e. ARC_0112.pdf, or ARC/001.pdf depending on your organization. 
+- dc.something is your metadata using the Dublin Core name space. Other metadata namespaces are allowed. You can add or change the metadata fields.
+- If you have multiple values for a field, such as multiple authors, separate each entry with two pipe characters. i.e || this was chosen as it is unlikely to exist in your content.
+
+## Advanced Usage
 
 ### Specifying Bundles
 You specify files for content bundles by having a header of "filename". You can also specify files that they should be sent to a specified bundle with "filename__bundle:BUNDLENAME", where BUNDLENAME is whatever you want. This might be for when you have to upload files that are not destined for public consumption. An example use case is for uploading custom proxy licenses that are PDF's that don't go into the system license bundle. The SAFBuilder will automatically add the tab separator.
@@ -68,5 +73,8 @@ In SAFBuilder, you can use these by separating them with double underscore. An e
     filename__bundle:MySpecialBundle__primary:true__description:Something really cool
 
 
+### Extracting files from ZIP files
+One of the largest producers of content for us likes to give us about 500 records, and each record includes the content pre-ZIP'ed into a ZIP file. Instead of doing crazy amounts of manual processing, we have adjusted SAFBuilder to accept content in ZIP files, unpack it, and add each file within the ZIP to the record.
 
+Instead of using a header of filename, use filegroup. The double underscores from above can also be used in conjunction. i.e. filegroup_bundle:THUMBNAIL
 
