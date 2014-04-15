@@ -4,6 +4,10 @@ First, make your dspace-user or tomcat-user the owner of the content.
 
     sudo chown -R tomcat:tomcat /home/peterdietz/Desktop/MelanieSeedsBAtch/SimpleArchiveFormat
 
+Its usually best to import as your dspace-user or tomcat-user.
+
+    sudo su tomcat
+
 Then run DSpace Import.
 
     /dspace/bin/dspace import -a 
