@@ -1,9 +1,11 @@
 Once you have your data in Simple Archive Format, you can do with it whatever you like. I frequently then import it into DSpace, and here is an example command of how I do that.
 
 First, make your dspace-user or tomcat-user the owner of the content.
+
     sudo chown -R tomcat:tomcat /home/peterdietz/Desktop/MelanieSeedsBAtch/SimpleArchiveFormat
 
 Then run DSpace Import.
+
     /dspace/bin/dspace import -a 
         -e libkbhelp@lists.osu.edu 
         -c 1811/49710 
