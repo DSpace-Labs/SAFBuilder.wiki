@@ -6,13 +6,13 @@ OUTPUT: Simple Archive Format package
 To get started, read the README.
 https://github.com/peterdietz/SAFBuilder/blob/master/README
 
-Getting Started / Installing on: [Linux](https://github.com/peterdietz/SAFBuilder/wiki/Installation-on-Linux) or [Windows](https://github.com/peterdietz/SAFBuilder/wiki/Installation-on-Windows)
+Getting Started / Installing on: [Linux](https://github.com/DSpace-Labs/SAFBuilder/wiki/Installation-on-Linux) or [Windows](https://github.com/DSpace-Labs/SAFBuilder/wiki/Installation-on-Windows)
 
 [There is also a Usage Guide on Simple Archive Format Packager at Duraspace.](https://wiki.duraspace.org/display/DSPACE/Simple+Archive+Format+Packager)
 
 ## Basic Usage / Instructions
 ### Obtain the source code
-    git clone git://github.com/peterdietz/SAFBuilder.git
+    git clone git://github.com/DSpace-Labs/SAFBuilder.git
     cd SAFBuilder
 ### Compile the source code
     ./recompile.sh
@@ -30,7 +30,7 @@ It should return the usage syntax:
 This should then run the SAFBuilder over the included SampleData that came with this package. You can then inspect the SimpleArchiveFormat directory that was created, and that would then be suitable input for batch import to DSpace.
 
 Here is the syntax of importing SAF Packages into DSpace using ItemImport.
-[Basic-DSpace-Import-Process](https://github.com/peterdietz/SAFBuilder/wiki/Basic-DSpace-Import-Process)
+[Basic-DSpace-Import-Process](https://github.com/DSpace-Labs/SAFBuilder/wiki/Basic-DSpace-Import-Process)
 
 
     sudo /dspace/bin/dspace import -a 
