@@ -68,10 +68,21 @@ DESCRIPTION is text of the files description.
 
 Primary is used to specify the primary bitstream.
 
-In SAFBuilder, you can use these by separating them with double underscore. An example would be:
+In SAFBuilder, you can use these by separating them with double underscore. 
+
+For example, to see a description and specify which bundle to put the bitstream into use:
 
     filename__bundle:MySpecialBundle__primary:true__description:Something really cool
 
+To have the bitstreams in that column be restricted to Administrator group READ-ONLY (i.e. no anonymous read):
+
+    filename__permissions:-r 'Administrator'
+
+Thus, you can have multiple columns, have some objects go into the main bundle, and some objects going into a custom bundle and restricted to administrators.
+
+| filename  | filename__bundle:PROXY-LICENSE__permissions:-r 'Administrator' |
+| ------------- | ------------- |
+| student-thesis.pdf  | University-Legal-Proxy-License-signed.pdf  |
 
 ### Extracting files from ZIP files
 One of the largest producers of content for us likes to give us about 500 records, and each record includes the content pre-ZIP'ed into a ZIP file. Instead of doing crazy amounts of manual processing, we have adjusted SAFBuilder to accept content in ZIP files, unpack it, and add each file within the ZIP to the record.
