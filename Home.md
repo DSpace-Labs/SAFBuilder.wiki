@@ -66,7 +66,7 @@ PERMISSIONS is text with the following format: -[r|w] 'group name'
 
 DESCRIPTION is text of the files description.
 
-Primary is used to specify the primary bitstream.
+PRIMARY is used to specify the primary bitstream.
 
 In SAFBuilder, you can use these by separating them with double underscore. 
 
